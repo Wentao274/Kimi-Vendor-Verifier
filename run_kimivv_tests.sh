@@ -74,7 +74,7 @@ if [ -n "${KVV_OUT_DIR}" ]; then
 else
     OUT_DIR="outputs/${MODEL_NAME_SAFE}_${TIMESTAMP}"
 fi
-LOG_FILE="${OUT_DIR}/kkv_base_test_${TIMESTAMP}.log"
+LOG_FILE="${OUT_DIR}/${MODEL_NAME_SAFE}_kvv_preflight_test_${TIMESTAMP}.log"
 JUNIT_MAIN="${OUT_DIR}/junit_main.xml"
 JUNIT_PARAMS_OSS="${OUT_DIR}/junit_params_opensource.xml"
 JUNIT_PARAMS_KIMI="${OUT_DIR}/junit_params_kimi.xml"

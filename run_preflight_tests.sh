@@ -35,7 +35,7 @@ fi
 TIMESTAMP="$(date +%Y%m%d%H%M%S)"
 MODEL_NAME_SAFE="${MODEL_NAME//[^A-Za-z0-9._-]/_}"
 OUT_DIR="outputs/${MODEL_NAME_SAFE}_${TIMESTAMP}"
-LOG_FILE="${OUT_DIR}/kkv_base_test_${TIMESTAMP}.log"
+LOG_FILE="${OUT_DIR}/${MODEL_NAME_SAFE}_kvv_preflight_test_${TIMESTAMP}.log"
 # 各轮 pytest 仅输出 junit XML 到本目录；测试结束后由 generate_test_report.py
 # 将目录下的全部 XML 汇总转换为一份 HTML 报告，同样落在本目录（不依赖 pytest-testreport 插件）
 JUNIT_MAIN="${OUT_DIR}/junit_main.xml"

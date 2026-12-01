@@ -140,7 +140,7 @@ Jenkinsfile 的"运行测试" stage 同样会在执行脚本前
 
 ```
 outputs/kimi-k3_20261012123045/
-├── kkv_base_test_20261012123045.log           # 全程总日志
+├── kimi-k3_kvv_preflight_test_20261012123045.log  # 全程总日志(与报告同前缀同时间戳)
 ├── junit_params_opensource.xml                 # params opensource 轮
 ├── junit_params_kimi.xml                       # params kimi 轮
 ├── junit_main.xml                              # 主套件轮
@@ -243,7 +243,7 @@ Jenkins 通过 ssh 远程到 `REMOTE_HOST`(默认 `10.201.132.50`),在
 
 ```
 <WORK_DIR>/builds/<tester>/<model>/<build_number>/      # KVV_OUT_DIR(Jenkins 注入,model 名安全化)
-├── kkv_base_test_<ts>.log                          # 全程总日志(邮件附件)
+├── <model>_kvv_preflight_test_<ts>.log             # 全程总日志(邮件附件,与报告同前缀同时间戳)
 ├── junit_params_opensource.xml
 ├── junit_params_kimi.xml
 ├── junit_main.xml
