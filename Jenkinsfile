@@ -14,7 +14,7 @@ pipeline {
         string(name: 'CHIP', defaultValue: 'nvidia-b300', description: '芯片平台名称(必填)')
         choice(name: 'ENGINE', choices: ['sglang', 'vllm'], description: '推理框架(必填,仅用于邮件展示)')
         choice(name: 'PD', choices: ['agg', 'disagg'], description: 'PD分离模式(agg=非PD分离,disagg=PD分离,仅用于邮件展示)')
-        string(name: 'MODEL', defaultValue: 'kimi-k3', description: '模型服务名称（必填，透传为环境变量 MODEL_NAME，即 /v1/models 返回的 id）')
+        string(name: 'MODEL', defaultValue: 'kimi-k3.1', description: '模型服务名称（必填，透传为环境变量 MODEL_NAME，即 /v1/models 返回的 id）')
         string(name: 'BASE_URL', defaultValue: 'https://token-bj11.alayanew.com:26443', description: 'API 根地址（必填，不带 /v1 后缀，流水线会自动拼接，透传为环境变量 KIMI_BASE_URL）')
         password(name: 'API_KEY', defaultValue: 'EMPTY', description: 'API Key（透传为环境变量 KIMI_API_KEY；SGLang 未开启鉴权时保持 EMPTY）')
 
