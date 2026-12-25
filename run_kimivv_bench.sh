@@ -15,7 +15,7 @@ set -euo pipefail
 #   KVB_EFFORT        none | low | high | max（空 = 传统 --thinking 模式）
 #   KVB_THINK_MODE    thinking 参数格式：kimi | opensource（默认 kimi）
 #   KVB_THINKING      KVB_EFFORT 为空时是否开启 --thinking（默认 true）
-#   KVB_LIMIT         样本数上限（空 = 全量；MMMU 全量约 1.17 万样本，CI 不建议）
+#   KVB_LIMIT         样本数上限（空 = 全量；MMMU 全量 1730 样本，CI 不建议）
 #   KVB_MAX_TOKENS    单次响应最大 tokens（按 README 推荐值）
 #   KVB_TEMPERATURE   采样温度（默认 1.0）
 #   KVB_TOP_P         top_p（默认 0.95）

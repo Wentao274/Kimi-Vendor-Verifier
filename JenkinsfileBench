@@ -19,7 +19,7 @@ pipeline {
         password(name: 'API_KEY', defaultValue: 'EMPTY', description: 'API Key（透传为环境变量 KIMI_API_KEY；SGLang 未开启鉴权时保持 EMPTY）')
 
         booleanParam(name: 'RUN_OCRBENCH', defaultValue: true, description: '是否评测 OCRBench（OCRBench，文本识别基准，全量 1000 样本）')
-        booleanParam(name: 'RUN_MMMU', defaultValue: true, description: '是否评测 MMMU（MMMU-Pro standard 10 options，多模态理解基准，全量约 1.17 万样本、单轮数亿 token，耗时较长，可用 LIMIT 截断）')
+        booleanParam(name: 'RUN_MMMU', defaultValue: true, description: '是否评测 MMMU（MMMU-Pro standard 10 options，多模态理解基准，全量 1730 样本、单轮千万级 token，耗时数小时，可用 LIMIT 截断）')
         booleanParam(name: 'RUN_TOOLCALL', defaultValue: true, description: '是否评测 Tool Call（kimi_toolcall，README K3 推荐表任务之一，全量 70 样本，数据集在仓库 LFS 内，经 git lfs pull 自动同步）')
         string(name: 'TOOLCALL_DATASET', defaultValue: 'toolcall_benchmark/toolcall_thinking_samples.stable2.jsonl', description: 'kimi_toolcall 数据集路径（仓库内 LFS 文件）')
 
@@ -45,7 +45,7 @@ pipeline {
 
         // 按任务配置（JSON，与 evalscope-test 流水线的 TASK_MAX_TOKENS_JSON 风格一致）：
         // 每个维度一个 JSON 参数，键 = 评测任务名，须覆盖所有勾选任务，缺失/不合法则运行评测开始时校验失败
-        text(name: 'TASK_LIMIT_JSON', defaultValue: '{"ocrbench": null, "mmmu": null, "kimi_toolcall": null, "beam": null}', description: '按任务指定样本上限的 JSON。键=ocrbench/mmmu/kimi_toolcall/beam，值=null（全量）或正整数；须覆盖所有勾选任务，缺失或不合法则校验失败。全量口径：OCRBench 1000 / MMMU 约 1.17 万（单轮数亿 token，请预留充足时长）/ kimi_toolcall 70 / BEAM 700。快速验证示例：{"ocrbench": 200, "mmmu": 100, "kimi_toolcall": 70, "beam": 5}')
+        text(name: 'TASK_LIMIT_JSON', defaultValue: '{"ocrbench": null, "mmmu": null, "kimi_toolcall": null, "beam": null}', description: '按任务指定样本上限的 JSON。键=ocrbench/mmmu/kimi_toolcall/beam，值=null（全量）或正整数；须覆盖所有勾选任务，缺失或不合法则校验失败。全量口径：OCRBench 1000 / MMMU 1730（单轮千万级 token，请预留充足时长）/ kimi_toolcall 70 / BEAM 700。快速验证示例：{"ocrbench": 200, "mmmu": 100, "kimi_toolcall": 70, "beam": 5}')
         text(name: 'TASK_MAX_TOKENS_JSON', defaultValue: '{"ocrbench": 16384, "mmmu": 65536, "kimi_toolcall": 32768, "beam": 65536}', description: '按任务指定单次响应最大 tokens 的 JSON（默认：OCRBench 16384 / MMMU 65536（本地口径；上游 README「Recommended Benchmark Parameters (K3)」推荐 98304，可按需覆盖）/ kimi_toolcall 32768；beam 65536 = 上游 BEAM 脚本默认）。键=评测任务名，值=正整数；须覆盖所有勾选任务，缺失或不合法则校验失败')
 
         // 以下默认值 = README「Recommended Benchmark Parameters (K3)」
@@ -335,7 +335,7 @@ ENDSSH"""
                         catchError(buildResult: 'UNSTABLE', stageResult: 'FAILURE') {
                             sh """
 # ---------- 1) 上传评测运行脚本 ----------
-# 说明:评测(MMMU 全量可达 ~50 小时)不再由单条长连接 ssh 承载——旧实现下
+# 说明:评测(MMMU 全量数小时,实测 ~2.8h)不再由单条长连接 ssh 承载——旧实现下
 # 网络闪断/Jenkins 重启会同时杀死 Jenkins 侧步骤与远程评测进程(ssh 会话退出
 # 触发 SIGHUP),损失全部已跑进度,且 catchError 降级后流水线继续拉取,
 # 只能拿到半成品快照。现改为:脚本落盘 → nohup 后台执行(脱离 ssh 会话)→

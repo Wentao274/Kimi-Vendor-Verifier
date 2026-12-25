@@ -5,8 +5,9 @@ things the upstream eval.py CLI does not provide:
 
   1. ``--limit``            — the task constructors accept a sample limit, but
                               eval.py only exposes it for kimi_toolcall; a
-                              full MMMU run (~11.7k samples) is not viable in
-                              CI, so the limit must be reachable from the CLI.
+                              full MMMU run (1,730 samples, hours at high
+                              reasoning effort) is not viable in CI, so the
+                              limit must be reachable from the CLI.
   2. machine-readable summary — eval.py prints for humans only. This runner
                               writes ``summary.json`` per (bench, effort) run
                               and an aggregate ``bench_summary.properties``
